@@ -1,0 +1,188 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Smart Wallet Old Onboarding</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: phone prototype on the left, screen map and problem notes on the right; stacks on phones. */
+:root{
+  --bg:#E9EEF6; --panel:#FFFFFF; --ink:#121A2E; --muted:#56627A; --line:#D3DCEA;
+  --brand:#1340A8; --flag:#B5552B; --chip:#E3EAF6;
+  --display:"Fraunces", Georgia, serif; --body:"Source Sans 3", system-ui, sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1220;--panel:#151E30;--ink:#E6EBF5;--muted:#9DAAC4;--line:#26324A;--chip:#1C2740;--flag:#E08A62;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1220;--panel:#151E30;--ink:#E6EBF5;--muted:#9DAAC4;--line:#26324A;--chip:#1C2740;--flag:#E08A62;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px}
+.wrap{max-width:1120px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+header.top{flex:1 1 100%}
+header.top h1{font-family:var(--display);font-size:clamp(26px,4vw,36px);margin:0;text-wrap:balance}
+header.top p{margin:6px 0 0;color:var(--muted);max-width:62ch;line-height:1.5}
+.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stage{flex:0 0 auto;margin:0 auto;width:calc(414px * var(--s,1));height:calc(868px * var(--s,1))}
+.side{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{font-family:var(--display);font-size:20px;margin:0 0 6px}
+.note{color:var(--muted);line-height:1.5;margin:0}
+.prob{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--flag)}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{font:600 14px var(--body);border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
+.btn:focus-visible,.map button:focus-visible{outline:2px solid var(--flag);outline-offset:2px}
+.map{display:flex;flex-direction:column;gap:14px}
+.map h3{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.map .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.map button{font:500 13px var(--body);border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 9px;cursor:pointer}
+.map button[aria-current="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.map button.flag::after{content:" •";color:var(--flag)}
+
+/* Phone: the old app, deliberately plain grey (fixed look; it mocks the current app). */
+/* Real phone size: a 390 x 844 screen inside a 414 x 868 frame, scaled down only when the window is narrower. */
+.phone{position:relative;width:414px;height:868px;box-sizing:border-box;padding:12px;border-radius:64px;background:#0B1220;transform:scale(var(--s,1));transform-origin:top left;box-shadow:0 0 0 2px #2E3B55,0 0 0 5px #0B1220,0 40px 70px -30px rgba(10,20,50,.6)}
+.phone::before{content:"";position:absolute;top:24px;left:50%;transform:translateX(-50%);width:122px;height:35px;border-radius:20px;background:#000;z-index:6}
+.side-btn{position:absolute;width:4px;border-radius:2px;background:#222D44}
+.side-btn.power{right:-7px;top:220px;height:96px}
+.side-btn.v1{left:-7px;top:180px;height:60px}
+.side-btn.v2{left:-7px;top:256px;height:60px}
+.screen{position:relative;width:390px;height:844px;border-radius:52px;overflow:hidden;background:#FFFFFF;color:#121A2E;display:flex;flex-direction:column}
+.screen::after{content:"";position:absolute;bottom:9px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#121A2E;opacity:.85;z-index:6;pointer-events:none}
+.sb{display:flex;justify-content:space-between;padding:20px 34px 10px;font:600 15px var(--body)}
+.scroll{flex:1;overflow-y:auto;padding:8px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.foot{padding:12px 20px 22px;display:flex;flex-direction:column;gap:10px}
+.brandrow{font:700 13px var(--body);letter-spacing:.08em;color:#1340A8}
+.hdr{display:flex;align-items:center;gap:10px}
+.back{border:0;background:none;font-size:22px;color:#121A2E;cursor:pointer;padding:0 4px}
+h4{font-size:24px;font-weight:700;margin:0;font-family:var(--body)}
+.sub{color:#4D5B75;margin:0;line-height:1.45}
+.field label{display:block;font-size:13px;color:#4D5B75;margin-bottom:6px}
+.field .in{border:1px solid #C9D5E8;border-radius:6px;padding:13px 14px;font-size:16px}
+.field .in.ph{color:#8FA0BE}
+.pbtn{display:block;width:100%;border:0;border-radius:6px;padding:15px;font:700 16px var(--body);background:#1340A8;color:#fff;cursor:pointer}
+.center{align-items:center;text-align:center;justify-content:center}
+.badge{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font:700 30px var(--body);background:#E3EAF6;color:#1340A8;margin:0 auto}
+.err{background:#FBE4E1;color:#8E2A1D;border-radius:6px;padding:12px 14px;font-size:14px}
+.tier{display:block;width:100%;text-align:left;border:1px solid #C9D5E8;background:#fff;border-radius:6px;padding:14px;cursor:pointer;font:inherit;color:inherit}
+.tier.sel{border:2px solid #1340A8}
+.tier b{font-size:17px}.tier p{margin:6px 0 0;font-size:13px;color:#4D5B75;line-height:1.45}
+.legal{border:1px solid #D3DCEA;border-radius:6px;padding:14px;font-size:12px;line-height:1.5;color:#33405A;display:flex;flex-direction:column;gap:8px}
+.check{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer}
+.check input{width:18px;height:18px}
+.up{display:block;width:100%;border:1px dashed #8FA0BE;border-radius:6px;padding:28px;text-align:center;background:#F5F7FB;cursor:pointer;font:inherit;color:inherit}
+.file{display:flex;gap:10px;align-items:center;border:1px solid #D3DCEA;border-radius:6px;padding:12px}
+.bal{background:#E8F0FD;border-radius:8px;padding:18px}
+.bal .big{font:700 32px var(--body);margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{background:#fff;border:1px solid #DCE4F0;border-radius:8px;padding:10px 4px;text-align:center;font:600 12px var(--body);cursor:pointer;color:#121A2E}
+.tile i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 6px;border-radius:6px;background:#E3EAF6;font-style:normal}
+.empty{border:1px solid #DCE4F0;border-radius:6px;padding:14px;color:#69758C;font-size:14px}
+.toast{position:absolute;left:20px;right:20px;bottom:70px;background:#121A2E;color:#fff;border-radius:6px;padding:12px;text-align:center;font-size:14px}
+.nav{display:flex;justify-content:space-around;padding:10px 0 18px;border-top:1px solid #DCE4F0;font-size:11px;color:#69758C}
+.later{display:inline-block;background:#121A2E;color:#fff;font:700 11px var(--body);letter-spacing:.08em;border-radius:4px;padding:5px 10px}
+@media (prefers-reduced-motion:no-preference){.scroll{animation:fade .25s ease}@keyframes fade{from{opacity:.4}to{opacity:1}}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="tag">Smart Pay Microfinance Bank · Prototype</div>
+    <h1>Smart Wallet: old onboarding</h1>
+    <p>The journey as the case documents it, before any fixes. Follow Emmanuel Okafor from sign-up to 30 days later. Screens with a dot in the map show a documented problem; nothing is exaggerated.</p>
+  </header>
+
+  <div class="stage" id="stage"><div class="phone"><span class="side-btn power"></span><span class="side-btn v1"></span><span class="side-btn v2"></span><div class="screen" id="screen"></div></div></div>
+
+  <aside class="side">
+    <div class="card">
+      <div class="tag" id="scrId">O1</div>
+      <h2 id="scrName">Welcome and sign up</h2>
+      <p class="note" id="scrNote"></p>
+      <span class="prob" id="scrProb"></span>
+      <div class="ctrl">
+        <button class="btn" id="prevBtn" type="button">Previous screen</button>
+        <button class="btn" id="nextBtn" type="button">Next screen</button>
+        <button class="btn" id="restartBtn" type="button">Start again</button>
+      </div>
+    </div>
+    <div class="card"><div class="map" id="map"></div></div>
+  </aside>
+</div>
+
+<script>
+const S = {tier:null, agreed:false, uploaded:false, toast:false};
+const SB = `<div class="sb"><span>9:41</span><span>4G · 100%</span></div>`;
+const back = to => `<button class="back" data-go="${to}" aria-label="Back">←</button>`;
+const field = (l,v,ph) => `<div class="field"><label>${l}</label><div class="in ${ph?'ph':''}">${v}</div></div>`;
+const signup = () => `${SB}<div class="scroll"><div class="brandrow">SMART WALLET</div><h4>Create account</h4>${field('Full name','Emmanuel Okafor')}${field('Phone number','0803 123 4567')}${field('Email address','emmanuel.okafor@email.com')}${field('Password','••••••••')}</div>`;
+const bvn = () => `<div class="scroll"><div class="hdr">${back('o1')}<h4>Verify identity</h4></div><p class="sub">Enter your BVN or NIN to continue.</p>${field('BVN','2234 5678 901')}${field('NIN (optional)','Enter NIN',true)}</div>`;
+
+const SCREENS = [
+ {id:'o1',code:'O1',stage:'First attempt',name:'Welcome and sign up',note:'A credible start, and the screen the restart later sends Emmanuel back to.',
+  r:()=>`${signup()}<div class="foot"><button class="pbtn" data-go="o2">Sign up</button></div>`},
+ {id:'o2',code:'O2',stage:'First attempt',name:'BVN/NIN entry',note:'Identity is requested with no reassurance about why it is needed or how it is protected.',prob:'Problem: no reassurance',
+  r:()=>`${SB}${bvn()}<div class="foot"><button class="pbtn" data-go="o3">Verify</button></div>`},
+ {id:'o3',code:'O3',stage:'First attempt',name:'Verifying, then the connection is lost',note:'The network drops during verification. This screen moves on by itself.',auto:['o4',2400],
+  r:()=>`${SB}<div class="scroll center"><div class="badge">…</div><h4>Verifying…</h4><p class="sub">Please wait</p></div><div class="foot"><div class="err">Network error. Connection lost.</div></div>`},
+ {id:'o4',code:'O4',stage:'First attempt',name:'Session expired: start again',note:'Forced restart. Everything Emmanuel entered is lost. This is the problem David Adeyemi describes in the case.',prob:'Problem: forced restart',
+  r:()=>`${SB}<div class="scroll center"><div class="badge">!</div><h4>Session expired</h4><p class="sub">Your session has expired. Please start your registration again.</p></div><div class="foot"><button class="pbtn" data-go="o1b">Start again</button></div>`},
+ {id:'o1b',code:'O1b',stage:'Second attempt',name:'Start again: retype everything',note:'The cost of the restart made visible: every field he already filled is typed again.',prob:'Problem: repeated effort',
+  r:()=>`${signup()}<div class="foot"><button class="pbtn" data-go="o2b">Sign up</button></div>`},
+ {id:'o2b',code:'O2b',stage:'Second attempt',name:'BVN again',note:'The same identity step, a second time.',
+  r:()=>`${SB}${bvn()}<div class="foot"><button class="pbtn" data-go="o3b">Verify</button></div>`},
+ {id:'o3b',code:'O3b',stage:'Second attempt',name:'Verified',note:'This time the connection holds. Moves on to the selfie by itself.',auto:['o5',2000],
+  r:()=>`${SB}<div class="scroll center"><div class="badge">✓</div><h4>Verified</h4><p class="sub">Continuing to selfie check…</p></div>`},
+ {id:'o5',code:'O5',stage:'Second attempt',name:'Selfie and liveness',note:'No documented problem with this step, so it is kept neutral.',
+  r:()=>`${SB}<div class="scroll"><div class="hdr">${back('o2b')}<h4>Selfie verification</h4></div><div style="height:270px;border-radius:50%/42%;border:2px solid #8FA0BE;margin:6px 40px;display:grid;place-items:center;color:#69758C">Camera</div><p class="sub" style="text-align:center">Position your face in the oval and blink slowly.</p></div><div class="foot"><button class="pbtn" data-go="o6">Capture</button></div>`},
+ {id:'o6',code:'O6',stage:'Account and documents',name:'Select KYC tier',note:'Tiers explained in regulatory jargon. This is the confusion Sandra Okonkwo describes. Tap a tier to choose.',prob:'Problem: jargon',
+  r:()=>{const t=(n,d)=>`<button class="tier ${S.tier===n?'sel':''}" data-act="tier" data-val="${n}"><b>${n}</b><p>${d}</p></button>`;
+   return `${SB}<div class="scroll"><div class="hdr">${back('o5')}<h4>Select KYC Tier</h4></div><p class="sub">Select the account tier applicable to you.</p>${t('Tier 1','Low KYC. Maximum cumulative balance restrictions apply. Daily debit cap applies. BVN required.')}${t('Tier 2','Medium KYC. Higher cumulative balance limit. Single-transaction and daily debit caps apply. BVN and valid ID required.')}${t('Tier 3','Full KYC. Balance and transaction limits as per regulatory guidelines. BVN, valid ID and proof of address required.')}</div><div class="foot"><button class="pbtn" data-go="o7">Continue</button></div>`}},
+ {id:'o7',code:'O7',stage:'Account and documents',name:'Terms and conditions',note:'He agrees to the terms. No terms-specific problem is documented, so this is plain placeholder legal text.',
+  r:()=>`${SB}<div class="scroll"><div class="hdr">${back('o6')}<h4>Terms &amp; Conditions</h4></div><div class="legal"><span>1. DEFINITIONS. In these Terms and Conditions, "the Bank" means Smart Pay Microfinance Bank and "the Customer" means the holder of an account opened through the Smart Wallet application.</span><span>2. ACCOUNT OPERATION. All transactions are subject to the applicable KYC tier limits, cumulative balance restrictions and regulatory requirements in force from time to time.</span><span>3. CHARGES. Charges, fees and levies apply in accordance with the Bank's published tariff.</span><span>4. LIABILITY. The Bank shall not be liable for any loss arising from service interruption, network failure or circumstances beyond its reasonable control…</span></div><label class="check"><input type="checkbox" id="agree" data-act="agree" ${S.agreed?'checked':''}> I have read and agree to the Terms and Conditions</label></div><div class="foot"><button class="pbtn" data-go="o8">Accept</button></div>`},
+ {id:'o8',code:'O8',stage:'Account and documents',name:'Upload document',note:'After upload a file name appears, but there is no "received" message and no status. Tap the upload box.',prob:'Problem: no receipt',
+  r:()=>`${SB}<div class="scroll"><div class="hdr">${back('o7')}<h4>Upload document</h4></div><p class="sub">Upload a valid means of identification or utility bill.</p>${S.uploaded?`<div class="file"><span class="badge" style="width:32px;height:32px;font-size:11px;margin:0">ID</span>IMG_20260925_1042.jpg</div>`:`<button class="up" data-act="upload"><b>Tap to upload</b><br><small style="color:#69758C">Max file size 2MB</small></button>`}</div><div class="foot"><button class="pbtn" data-go="o9">Submit</button></div>`},
+ {id:'o9',code:'O9',stage:'Account and documents',name:'Application submitted',note:'The silence begins: no timeline, no status, no next step.',prob:'Problem: no status',
+  r:()=>`${SB}<div class="scroll center"><h4>Thank you</h4><p class="sub">Your application has been submitted.</p></div><div class="foot"><button class="pbtn" data-go="o10">OK</button></div>`},
+ {id:'o10',code:'O10',stage:'After approval',name:'Home: ₦0.00, no guidance',note:'The breaking point. No status, no "add money" prompt, no help. This is where John Bello stalls. Try tapping Transfer.',prob:'Problem: no guidance to deposit',
+  r:()=>`${SB}<div class="scroll"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">Hello, Emmanuel</b><span class="badge" style="width:36px;height:36px;font-size:15px;margin:0">E</span></div><div class="bal"><small>Available balance</small><div class="big">₦0.00</div></div><div class="tiles"><button class="tile" data-act="transfer"><i>T</i>Transfer</button><button class="tile" data-act="transfer"><i>A</i>Airtime</button><button class="tile" data-act="transfer"><i>B</i>Bills</button><button class="tile" data-act="none"><i>M</i>More</button></div><b>Recent transactions</b><div class="empty">No transactions yet</div></div>${S.toast?'<div class="toast">Insufficient balance</div>':''}<div class="nav"><span>Home</span><span>Payments</span><span>Cards</span><span>More</span></div>`},
+ {id:'o11',code:'O11',stage:'After approval',name:'30 days later: no notifications',note:'No follow-up at all. Like Grace Eze, he never becomes an active customer. End of the old journey.',prob:'Problem: no follow-up',
+  r:()=>`${SB}<div class="scroll"><span class="later">30 DAYS LATER</span><div class="hdr">${back('o10')}<h4>Notifications</h4></div><div style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:8px"><div class="badge">0</div><b style="font-size:20px">No notifications</b><p class="sub">You're all caught up.</p></div><p class="sub" style="text-align:center">Balance: ₦0.00</p></div>`},
+];
+const byId = Object.fromEntries(SCREENS.map((s,i)=>[s.id,i]));
+let cur = 0, timer = null;
+const screenEl = document.getElementById('screen');
+function show(id){
+  clearTimeout(timer);
+  if(id==='o1'){Object.assign(S,{tier:null,agreed:false,uploaded:false,toast:false});}
+  if(id==='o10'){S.toast=false;}
+  cur = byId[id]; render();
+}
+function render(){
+  const s = SCREENS[cur];
+  screenEl.innerHTML = s.r();
+  document.getElementById('scrId').textContent = s.code + ' · ' + s.stage;
+  document.getElementById('scrName').textContent = s.name;
+  document.getElementById('scrNote').textContent = s.note;
+  const p = document.getElementById('scrProb'); p.textContent = s.prob||''; p.hidden = !s.prob;
+  document.querySelectorAll('#map button').forEach(b=>b.setAttribute('aria-current', b.dataset.id===s.id ? 'true':'false'));
+  if(s.auto){ timer = setTimeout(()=>{ if(SCREENS[cur].id===s.id) show(s.auto[0]); }, s.auto[1]); }
+}
+screenEl.addEventListener('click', e=>{
+  const g = e.target.closest('[data-go]'); if(g){ show(g.dataset.go); return; }
+  const a = e.target.closest('[data-act]'); if(!a) return;
+  switch(a.dataset.act){
+    case 'tier': S.tier=a.dataset.val; break;
+    case 'agree': S.agreed=a.checked; break;
+    case 'upload': S.uploaded=true; break;
+    case 'transfer': S.toast=true; render(); timer=setTimeout(()=>{ if(SCREENS[cur].id==='o10') show('o11'); },2600); return;
+    default: return;
+  }
+  render();
+});
+const groups = [...new Set(SCREENS.map(s=>s.stage))];
+document.getElementById('map').innerHTML = groups.map(g=>`<div><h3>${g}</h3><div class="row">${SCREENS.filter(s=>s.stage===g).map(s=>`<button type="button" class="${s.prob?'flag':''}" data-id="${s.id}" title="${s.name}">${s.code}</button>`).join('')}</div></div>`).join('');
+document.getElementById('map').addEventListener('click',e=>{const b=e.target.closest('button[data-id]'); if(b) show(b.dataset.id);});
+document.getElementById('prevBtn').onclick=()=>show(SCREENS[Math.max(0,cur-1)].id);
+document.getElementById('nextBtn').onclick=()=>show(SCREENS[Math.min(SCREENS.length-1,cur+1)].id);
+document.getElementById('restartBtn').onclick=()=>show('o1');
+function fit(){const w=document.querySelector('.wrap');const cs=getComputedStyle(w);const avail=w.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-14;document.getElementById('stage').style.setProperty('--s',Math.min(0.72,avail/414,(innerHeight-40)/868));}
+addEventListener('resize',fit);fit();
+render();
+</script>
+
+</body></html>

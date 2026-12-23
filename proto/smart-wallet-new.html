@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="sw-new.css"></head><body>
+<title>Smart Wallet New Onboarding</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="tag">Smart Pay Microfinance Bank · Prototype</div>
+      <h1>Smart Wallet: new onboarding</h1>
+      <p>Tap through the phone like the real app. Emmanuel Okafor's connection drops, he picks up where he left off, chooses an account in plain words, funds it with help one tap away, and makes his first transaction.</p>
+    </div>
+  </header>
+
+  <div class="stage" id="stage"><div class="phone"><span class="side-btn power"></span><span class="side-btn v1"></span><span class="side-btn v2"></span><div class="screen" id="screen"></div></div></div>
+
+  <aside class="side">
+    <div class="card">
+      <div class="tag" id="scrId">N1</div>
+      <h2 id="scrName">Welcome and register</h2>
+      <p class="note" id="scrNote"></p>
+      <div class="ctrl">
+        <button class="btn" id="prevBtn" type="button">Previous screen</button>
+        <button class="btn" id="nextBtn" type="button">Next screen</button>
+        <button class="btn" id="restartBtn" type="button">Start again</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="map" id="map"></div>
+    </div>
+  </aside>
+</div>
+
+<script src="sw-new.js"></script>
+
+</body></html>

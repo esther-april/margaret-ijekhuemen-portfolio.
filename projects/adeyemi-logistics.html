@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adeyemi Logistics · Margaret Ijekhuemen</title>
+<meta name="description" content="A delivery company nearly lost a loyal food client after rainy-season spoilage. We built a system that warns the team weeks before a client is ready to leave.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Quicksand:wght@400..700&display=swap">
+<style>:root{
+  color-scheme:light;
+  --brand:#7B3FB8;       /* purple accent */
+  --brand-deep:#4E1F7A;
+  --brand-soft:#C7A6EA;
+  --lilac:#F3EAFB;       /* page background */
+  --lilac-2:#EADCF8;     /* alternate section */
+  --sand:#E6D5F7;        /* side panel */
+  --tint:#E2CCF6;        /* icon tiles, step numbers */
+  --paper:#FFFFFF;
+  --ink:#1E1428; --ink-soft:#43355A; --ink-muted:#6E6082;
+  --line:#DCC8F0;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"Quicksand", Arial, ui-sans-serif, system-ui, sans-serif;
+  --sidew:18rem;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+:root{--on-brand:#FFFFFF}
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:14px}
+.story{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 22px 24px}
+.story .sh{display:inline-block;font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-deep);margin-bottom:10px}
+.story p{margin:0;font-size:1.04rem;line-height:1.65;color:var(--ink)}
+.stats.wide{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+@media (max-width:860px){.stories{grid-template-columns:1fr}.stats.wide{grid-template-columns:repeat(2,1fr)}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--lilac);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brand-deep);outline-offset:3px;border-radius:8px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
+img{max-width:100%;display:block}
+.wrap{max-width:68rem;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+/* top bar */
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--sand) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:4.25rem}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.badge{width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;font-family:var(--display);font-style:italic;font-weight:600;flex:none}
+.brand b{font-family:var(--display);font-weight:500;font-size:1.15rem}
+.bar nav{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-weight:700;font-size:.85rem;text-decoration:none;color:var(--ink);transition:background .25s,border-color .25s}
+.pill:hover{background:var(--tint);border-color:var(--brand-soft)}
+.pill svg{width:15px;height:15px}
+/* hero */
+.hero{padding-block:clamp(48px,7vw,88px) 40px;background:var(--lilac)}
+.crumb{display:flex;gap:8px;flex-wrap:wrap;font-size:.9rem;color:var(--ink-muted);margin-bottom:22px}
+.crumb a{color:var(--brand-deep);font-weight:600;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-deep)}
+.hero h1{margin-top:14px;font-size:clamp(2.4rem,5.5vw,4.2rem);line-height:1.02;letter-spacing:-.03em}
+.hero .sub{margin-top:10px;font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,2.2vw,1.6rem);color:var(--brand-deep)}
+.meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;border:1px solid var(--brand-soft);background:var(--paper);font-size:.88rem;font-weight:600;color:var(--brand-deep)}
+.chip.solid{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+section{padding-block:clamp(48px,6vw,80px)}
+.bg-paper{background:var(--paper)}
+.bg-lilac{background:var(--lilac)}
+.h2{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.12;letter-spacing:-.02em}
+.lbl{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-deep);margin-bottom:12px;display:block}
+/* summary */
+.summary{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:start}
+.summary .lead p+p{margin-top:16px}
+.summary .lead p:first-child{font-family:var(--display);font-size:1.4rem;line-height:1.4}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{background:var(--lilac);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat .v{font-family:var(--display);font-size:2.1rem;line-height:1;color:var(--brand-deep);font-variant-numeric:tabular-nums}
+.stat .l{margin-top:8px;font-size:.88rem;line-height:1.45;color:var(--ink-soft)}
+/* built */
+.built{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.bcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;gap:16px;align-items:flex-start}
+.bcard .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:.9rem;color:var(--brand-deep)}
+.bcard h3{font-size:1.2rem;line-height:1.3}
+.bcard p{margin-top:6px;color:var(--ink-soft);font-size:.96rem}
+/* prototype */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tab{font:inherit;font-weight:700;font-size:.9rem;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.pdesc{margin-top:14px;color:var(--ink-soft);max-width:62ch}
+.frame{margin-top:18px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#e8edf5;box-shadow:0 30px 60px -40px rgba(0,0,0,.35)}
+.frame iframe{display:block;width:100%;height:920px;border:0}
+.frame-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:.9rem;color:var(--ink-muted)}
+.frame-foot a{font-weight:700;color:var(--brand-deep);display:inline-flex;align-items:center;gap:6px}
+.frame-foot svg{width:15px;height:15px}
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.gallery figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.gallery figure.wide{grid-column:1/-1}
+.gallery figure.wide button{display:flex;justify-content:center}.gallery figure.wide img{max-width:820px}
+.gallery button{all:unset;cursor:zoom-in;display:block;background:var(--lilac)}
+.gallery button:focus-visible{outline:2px solid var(--brand-deep);outline-offset:-2px}
+.gallery img{width:100%;height:auto;aspect-ratio:auto}
+.gallery figcaption{padding:14px 18px;font-size:.92rem;color:var(--ink-soft);border-top:1px solid var(--line)}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(10,8,14,.86);display:grid;place-items:center;padding:24px}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:min(1400px,100%);max-height:82vh;border-radius:10px;background:#fff}
+.lightbox p{color:#fff;margin-top:12px;text-align:center;max-width:70ch}
+.lightbox .x{position:absolute;top:16px;right:16px;font:inherit;font-weight:700;background:#fff;color:#111;border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
+/* full case study */
+.full-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.toggle-all{font:inherit;font-weight:700;font-size:.9rem;padding:10px 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.acc{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:18px}
+summary{list-style:none;cursor:pointer;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:var(--display);font-size:1.25rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--body);font-weight:700;font-size:1.3rem;width:32px;height:32px;border-radius:50%;background:var(--tint);color:var(--brand-deep);display:grid;place-items:center;flex:none}
+details[open] summary::after{content:"\2013"}
+.dbody{padding:0 22px 22px;color:var(--ink-soft)}
+.dbody p+p,.dbody p+ul,.dbody ul+p,.dbody .tbl+p,.dbody p+.tbl,.dbody ol+p{margin-top:12px}
+.dbody ul,.dbody ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.dbody li::marker{color:var(--brand)}
+.dbody strong{color:var(--ink)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:520px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{background:var(--lilac);color:var(--ink);font-weight:700}
+tr:last-child td{border-bottom:0}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;background:var(--brand);color:var(--on-brand)}
+.btn svg{width:16px;height:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+/* next */
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pn a{display:flex;flex-direction:column;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px 22px;text-decoration:none;transition:border-color .25s,transform .25s}
+.pn a:hover{border-color:var(--brand-soft);transform:translateY(-2px)}
+.pn span{font-size:.82rem;font-weight:700;color:var(--ink-muted)}
+.pn strong{font-family:var(--display);font-weight:500;font-size:1.25rem}
+.pn a.next{text-align:right}
+footer{background:var(--sand);border-top:1px solid var(--line);padding-block:28px;font-size:.88rem;color:var(--ink-muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){
+  .summary{grid-template-columns:1fr;gap:28px}
+  .built,.gallery{grid-template-columns:1fr}
+  .frame iframe{height:860px}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .bar nav .hide-s{display:none}
+  .pn{grid-template-columns:1fr}.pn a.next{text-align:left}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.widget{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px)}
+.wbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:.85rem;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:18px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.tile{font:inherit;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:12px 14px;display:flex;gap:10px;align-items:center;color:var(--ink);transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-1px);border-color:var(--brand-soft)}
+.tile[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.tile .ord{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;color:#fff}
+.tile b{display:block;font-size:.95rem;line-height:1.25}
+.tile small{display:block;color:var(--ink-muted);font-size:.78rem}
+.rag-Red{background:#C62828}.rag-Amber{background:#E08A00}.rag-Green{background:#2E7D4F}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.detail{background:var(--lilac);border:1px solid var(--line);border-radius:18px;padding:22px;align-self:start;position:sticky;top:90px}
+.detail h3{font-size:1.5rem}
+.detail .tp{color:var(--ink-muted);font-size:.9rem;margin-top:2px}
+.detail dl{margin:16px 0 0;display:grid;gap:12px}
+.detail dt{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-deep)}
+.detail dd{margin:3px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.kpi{background:var(--paper);border-radius:12px;padding:10px;text-align:center}
+.kpi .v{font-family:var(--display);font-size:1.4rem;line-height:1.1}
+.kpi .l{font-size:.72rem;color:var(--ink-muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--ink-soft)}
+/* roadmap */
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.phase{font:inherit;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:12px 14px;color:var(--ink)}
+.phase small{display:block;font-size:.75rem;font-weight:700;color:var(--ink-muted)}
+.phase b{font-family:var(--display);font-weight:500;font-size:1.15rem}
+.phase[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.phase[aria-pressed="true"] small{color:inherit;opacity:.85}
+.track{height:8px;border-radius:999px;background:var(--line);margin-top:14px;overflow:hidden}
+.track span{display:block;height:100%;background:var(--brand);transition:width .35s}
+.pdetail{margin-top:16px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.pdetail ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.pdetail li::marker{color:var(--brand)}
+.pgoal{background:var(--lilac);border-radius:14px;padding:16px}
+.pgoal small{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-deep)}
+.bars{margin-top:22px;display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:13rem 1fr 6rem;gap:12px;align-items:center;font-size:.9rem}
+.bar-row .b{height:22px;border-radius:6px;background:var(--brand)}
+.bar-row .b.muted{background:var(--ink-muted);opacity:.45}
+.bar-row .v{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+@media (max-width:900px){.board,.pdetail{grid-template-columns:1fr}.detail{position:static}.phases{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.tiles{grid-template-columns:1fr}.bar-row{grid-template-columns:1fr 4.5rem}.bar-row .b{grid-column:1/-1;grid-row:2}}
+</style>
+</head><body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="badge" aria-hidden="true">MI</span><b>Margaret Ijekhuemen</b></a>
+  <nav aria-label="Page"><a class="pill" href="../index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All projects</a><a class="pill hide-s" href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#projects">Projects</a><span aria-hidden="true">/</span><span>Adeyemi Logistics</span></nav>
+  <p class="eyebrow">Customer success · Client health · HubSpot</p>
+  <h1>Adeyemi Logistics</h1>
+  <p class="sub">Spotting unhappy clients before they leave</p>
+  <div class="meta"><span class="chip">Last-mile delivery company · Lagos, Nigeria</span><span class="chip solid">Team project</span></div>
+</div></section>
+<section class="bg-paper"><div class="wrap">
+  <span class="lbl">The project in 30 seconds</span>
+  <div class="stories"><div class="story"><span class="sh">The problem</span><p>Adeyemi Logistics nearly lost Folasade Organic Foods, a loyal client, after food spoiled on rainy-season deliveries. Refunds were paid, but nothing changed.</p></div><div class="story"><span class="sh">What we did</span><p>We found that spoilage follows a pattern of what is shipped, which route and what season, and the warning signs show up weeks before a complaint.</p></div><div class="story"><span class="sh">The result</span><p>Every client now gets a weekly health score in HubSpot, and the right manager is alerted before the next bad delivery. On day one it flagged four clients at risk.</p></div></div>
+  <div class="stats wide"><div class="stat"><div class="v">10</div><div class="l">client accounts scored (demo data)</div></div><div class="stat"><div class="v">5</div><div class="l">clients flagged as at risk</div></div><div class="stat"><div class="v">4</div><div class="l">perishable or pharmacy clients to call first</div></div><div class="stat"><div class="v">38%</div><div class="l">drop in Folasade&#x27;s shipments, despite a Healthy score</div></div></div>
+</div></section>
+<section class="bg-lilac"><div class="wrap">
+  <span class="lbl">What we made</span>
+  <h2 class="h2">What we built to fix it</h2>
+  <div class="built"><article class="bcard"><span class="n">01</span><div><h3>A health score for every client</h3><p>Every client starts at 50. Points go up or down with on-time deliveries, fewer shipments, complaints and feedback.</p></div></article><article class="bcard"><span class="n">02</span><div><h3>Most important clients first</h3><p>Clients at risk are grouped by what they ship, so fresh food and medicine get a call before electronics.</p></div></article><article class="bcard"><span class="n">03</span><div><h3>A Monday weather check</h3><p>Every Monday morning, managers see which clients have rain forecast on their delivery routes.</p></div></article><article class="bcard"><span class="n">04</span><div><h3>Alerts that create follow-up tasks</h3><p>Rain on a fresh-food route creates a task for that day. A 30% drop in shipments emails the manager and books a call.</p></div></article></div>
+  
+</div></section>
+
+
+
+<section class="bg-paper"><div class="wrap">
+  <span class="lbl">Images</span>
+  <h2 class="h2">Inside the HubSpot build</h2>
+  <div class="gallery"><figure><button type="button" data-full="../img/ad-coldchain.webp" data-cap="The cold chain, and its weakest link: the last mile, where Folasade&#x27;s produce spoiled" aria-label="Enlarge: The cold chain, and its weakest link: the last mile, where Folasade&#x27;s produce spoiled"><img src="../img/ad-coldchain.webp" alt="The cold chain, and its weakest link: the last mile, where Folasade&#x27;s produce spoiled" loading="lazy"></button><figcaption>The cold chain, and its weakest link: the last mile, where Folasade&#x27;s produce spoiled</figcaption></figure><figure><button type="button" data-full="../img/ad-companies.webp" data-cap="Client accounts with their health band, industry and owner" aria-label="Enlarge: Client accounts with their health band, industry and owner"><img src="../img/ad-companies.webp" alt="Client accounts with their health band, industry and owner" loading="lazy"></button><figcaption>Client accounts with their health band, industry and owner</figcaption></figure><figure><button type="button" data-full="../img/ad-score.webp" data-cap="How the health score is calculated" aria-label="Enlarge: How the health score is calculated"><img src="../img/ad-score.webp" alt="How the health score is calculated" loading="lazy"></button><figcaption>How the health score is calculated</figcaption></figure><figure><button type="button" data-full="../img/ad-p1.webp" data-cap="At Risk P1: perishable food and pharmacy clients" aria-label="Enlarge: At Risk P1: perishable food and pharmacy clients"><img src="../img/ad-p1.webp" alt="At Risk P1: perishable food and pharmacy clients" loading="lazy"></button><figcaption>At Risk P1: perishable food and pharmacy clients</figcaption></figure><figure><button type="button" data-full="../img/ad-p2.webp" data-cap="At Risk P2: fashion, beauty and dry food clients" aria-label="Enlarge: At Risk P2: fashion, beauty and dry food clients"><img src="../img/ad-p2.webp" alt="At Risk P2: fashion, beauty and dry food clients" loading="lazy"></button><figcaption>At Risk P2: fashion, beauty and dry food clients</figcaption></figure><figure><button type="button" data-full="../img/ad-p3.webp" data-cap="At Risk P3: electronics clients" aria-label="Enlarge: At Risk P3: electronics clients"><img src="../img/ad-p3.webp" alt="At Risk P3: electronics clients" loading="lazy"></button><figcaption>At Risk P3: electronics clients</figcaption></figure><figure><button type="button" data-full="../img/ad-weather.webp" data-cap="Workflow: weekly weather alert creates a task for the account owner" aria-label="Enlarge: Workflow: weekly weather alert creates a task for the account owner"><img src="../img/ad-weather.webp" alt="Workflow: weekly weather alert creates a task for the account owner" loading="lazy"></button><figcaption>Workflow: weekly weather alert creates a task for the account owner</figcaption></figure><figure><button type="button" data-full="../img/ad-drop.webp" data-cap="Workflow: a sudden drop in shipments triggers an alert and a call" aria-label="Enlarge: Workflow: a sudden drop in shipments triggers an alert and a call"><img src="../img/ad-drop.webp" alt="Workflow: a sudden drop in shipments triggers an alert and a call" loading="lazy"></button><figcaption>Workflow: a sudden drop in shipments triggers an alert and a call</figcaption></figure></div>
+</div></section>
+<section class="bg-lilac" id="full"><div class="wrap">
+  <div class="full-head"><div><span class="lbl">Want the details?</span><h2 class="h2">The full story, section by section</h2></div><button class="toggle-all" id="toggle-all" type="button">Expand all</button></div>
+  <div class="acc"><details><summary>What happened</summary><div class="dbody"><p>Folasade Organic Foods in Ibadan had a bad rainy season: deliveries ran late and two batches of produce spoiled in transit. Support refunded the orders and closed the complaints within the day, but the cause stayed. A week later the Head of Customer Success spotted her numbers, called her, and fixed the cause with insulated bags, new delivery windows and a monthly review. Folasade later said she had almost switched to a competitor.</p></div></details><details><summary>It wasn&#x27;t bad luck</summary><div class="dbody"><ul>
+<li><strong>Fresh food is on a clock.</strong> Roughly every hour without cooling costs a day of shelf life, and Nigeria loses about ₦3.5 trillion of food a year after harvest.</li>
+<li><strong>The last mile is the weakest link.</strong> Traffic, broken roads and unclear addresses add hours; in 2026, 14,118 communities across 33 states and the FCT are at high flood risk.</li>
+<li><strong>The danger window is known in advance.</strong> South-West rains run April to July and September to November, and NiMet publishes the forecast months ahead.</li>
+<li><strong>Refunds don't keep customers.</strong> In one UK survey, 64% of shoppers said they would not reorder after a failed delivery.</li>
+</ul></div></details><details><summary>How the alerts close the gaps</summary><div class="dbody"><p>With Folasade, nobody saw the rain coming, nobody noticed her shipping less, and the person who could fix the cause found out a week late. Each automation closes one of those gaps, and none of them waits for a complaint.</p>
+<ol class="steps-list">
+<li><strong>Monday weather briefing:</strong> each Customer Success Manager starts the week knowing which clients are in the path of the weather.</li>
+<li><strong>Weather alert to task:</strong> urgent same-day tasks for High alerts or perishables, with a ready-made email agreeing earlier slots and insulated packaging; lighter advisory tasks otherwise.</li>
+<li><strong>Sudden drop in shipments:</strong> when a client ships 30% or more below usual, HubSpot records the likely reason, emails the account owner and Head of CS, and books a call for the next business day.</li>
+</ol></div></details><details><summary>What it&#x27;s already telling us</summary><div class="dbody"><div class="tbl"><table><thead><tr><th>Segment</th><th>Clients</th><th>Why</th></tr></thead><tbody>
+<tr><td>At Risk – P1</td><td>Lisabi Frozen Proteins, Ekogreen Fresh Market, Rivercrest Chilled Dairy, Zumaview Wellness Pharmacy</td><td>Shipments down a third or more; most also have rain forecast or late deliveries</td></tr>
+<tr><td>At Risk – P2</td><td>Afon Kiddies Fashion</td><td>Open tickets and falling shipments</td></tr>
+<tr><td>Neutral</td><td>Ejiro Glow Naturals, Anioma Snacks &amp; Treats</td><td>Watch list</td></tr>
+<tr><td>Healthy</td><td>Udi Hills Electronics, Tiga Spice &amp; Grains, Folasade Organic Foods</td><td>On track</td></tr>
+</tbody></table></div>
+<p>Folasade now scores Healthy (85), yet her shipments are down 38% and rain is forecast on her routes. A score alone would miss her a second time; the automations catch her.</p></div></details><details><summary>What changes for the team</summary><div class="dbody"><div class="tbl"><table><thead><tr><th>Before</th><th>Now</th></tr></thead><tbody>
+<tr><td>We hear about problems when the client complains</td><td>Weather, late deliveries and falling shipments flag risk weeks earlier</td></tr>
+<tr><td>One manager happens to notice a pattern</td><td>Every client is scored every week and the account owner is alerted</td></tr>
+<tr><td>Refunds close the ticket; the cause stays</td><td>Support hands repeat or seasonal issues to CS, who fixes the cause</td></tr>
+<tr><td>Clients hear from us when something breaks</td><td>Clients hear from us before the rain, with a plan</td></tr>
+</tbody></table></div></div></details><details><summary>What could go wrong, and what it needs</summary><div class="dbody"><ul>
+<li><strong>Stale data:</strong> weather and shipment figures are updated by hand, so one owner is named for the Monday update.</li>
+<li><strong>Alert fatigue:</strong> urgent tasks are kept to perishables and High alerts, with thresholds reviewed quarterly.</li>
+<li><strong>The score lags:</strong> the automations are the early warning; the score is the summary.</li>
+<li><strong>Platform cost:</strong> the demo runs on a HubSpot Professional trial, so the paid plan needs confirming before rollout.</li>
+</ul>
+<p>With an owner for the weekly data update and approval to keep HubSpot Professional, the next Folasade gets a call before the rain, not a refund after it.</p></div></details></div>
+</div></section>
+<section class="bg-paper"><div class="wrap">
+  <nav class="pn" aria-label="More projects">
+    <a href="zuma-fibre.html"><span>&larr; Previous project</span><strong>Zuma Fibre Broadband</strong></a>
+    <a class="next" href="shopbase.html"><span>Next project &rarr;</span><strong>ShopBase</strong></a>
+  </nav>
+</div></section>
+</main>
+<footer><div class="wrap"><span>&copy; 2026 Margaret Ijekhuemen</span><a href="../index.html">Back to portfolio</a></div></footer>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged image"><button class="x" type="button">Close</button><div><img alt=""><p></p></div></div>
+<script>
+(function(){
+  // prototype tabs
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var frame=document.getElementById('proto-frame'), desc=document.getElementById('proto-desc'), open=document.getElementById('proto-open');
+  if(!frame)tabs=[];
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(o){o.setAttribute('aria-selected',o===t?'true':'false')});
+    frame.src=t.dataset.src; frame.title=t.textContent+' prototype'; desc.textContent=t.dataset.desc; open.href=t.dataset.src;
+  })});
+  // lightbox
+  var lb=document.getElementById('lightbox'), li=lb.querySelector('img'), lc=lb.querySelector('p'), last=null;
+  function close(){lb.hidden=true;document.body.style.overflow='';if(last)last.focus()}
+  [].slice.call(document.querySelectorAll('.gallery button')).forEach(function(b){b.addEventListener('click',function(){
+    last=b; li.src=b.dataset.full; li.alt=b.dataset.cap; lc.textContent=b.dataset.cap; lb.hidden=false; document.body.style.overflow='hidden'; lb.querySelector('.x').focus();
+  })});
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('x'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close()});
+  // expand all
+  var ta=document.getElementById('toggle-all');
+  if(ta)ta.addEventListener('click',function(){var ds=[].slice.call(document.querySelectorAll('.acc details'));var openAll=ds.some(function(d){return !d.open});ds.forEach(function(d){d.open=openAll});ta.textContent=openAll?'Collapse all':'Expand all'});
+})();
+</script>
+</body></html>
